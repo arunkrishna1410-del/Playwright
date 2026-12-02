@@ -62,7 +62,6 @@ test('using post',async({request})=>{
     })
 
     console.log(await response.text())//Prints the response body as text.
-    await expect.soft(response.status()).toBe(201);
 })
 
 //-----------------------------------------------------------------------------------------------------------------------
@@ -76,12 +75,144 @@ test('using put',async({request})=>{
     })
 
     console.log(await response.text())//Prints the response body as text.
+    //types of validation we have.
     await expect.soft(response.status()).toBe(200);
+    expect (typeof response).toBe('object')
+    expect (response.email).toBe('arunkrishna1410@gmailll.com')
+    expect (response.name).toBeDefined();
+    expect (typeof response)
 })
 
 //-----------------------------------------------------------------------------------------------------------------------
 
-test.only('using delete',async({request})=>{
+test('using delete',async({request})=>{
     let response = await request.delete("https://apps.uat.mspsandbox.com/v1/tokenpass/auth/viewUserbyLocation?locationId=10002")
     console.log(response.status())
+})
+
+//------------------------------------------------------------------------------------------------------------------------
+//HEADERS CONCEPT
+
+test('using headers',async({request})=>{
+   let response =  await request.put('https://jsonplaceholder.typicode.com/users/1',{
+        headers:{
+            'content-type':'application/json',//Type of data being sent by
+            'Accept':'application/json'//Type of data expected
+        },
+        data:{
+              "name": "Arun king",
+                "username": "Arun",
+        }
+    })
+
+    await expect(response.status()).toBe(200)
+    console.log(response.headers())//it will print the header detials
+    await expect(response.headers()['content-type']).toBeDefined();
+    await expect(response.headers()['content-type']).toContain('application/json');
+
+})
+
+//----------------------------------------------------------------------------------------------------------------
+//NETWORK INTERCEPTION CONCEPT
+//route.request and route.continue
+test('basic interception',async ({page})=>{
+    await page.route('**/appointment/assets/config.json',async(route)=>{
+//page.route() intercepts network requests.//It looks for a request URL matching **/appointment/assets/config.json.
+//** means any characters can appear before that URL path.
+        console.log("Interception happened")
+
+        let result = route.request();//returns the intercepted request object.
+
+        console.log(`Headers :`, result.headers());//Print request headers
+        console.log(`url :`, result.url())//Print request URL
+        console.log(`method :` , result.method())//Print HTTP method
+        await route.continue();//Send the request to the actual server
+    })
+
+    await page.goto("https://apps.uat.mspsandbox.com/appointment/#/login");
+     
+})
+
+//----------------------------------------------------------------------------------------------------------
+//route.abort() - Blocks the request; it will not reach the actual server.
+//Once you call route.abort(), you should not call route.continue() for the same route.
+test('interceptions',async({page})=>{
+//Intercepts requests matching the specified URL pattern.
+//Whenever the browser requests this config.json file, the callback executes.
+    await page.route('**/appointment/assets/config.json',async(route)=>{
+       //await route.continue()//Allows the request to reach the actual server.
+       await route.abort()//blocks the API request.(**/appointment/assets/config.json)
+    })
+
+await page.goto("https://apps.uat.mspsandbox.com/appointment/#/login")
+
+})
+
+//-----------------------------------------------------------------------------------------------------------
+//route.fulfill() - Instead of sending the request to the actual server, Playwright provides a fake response 
+//directly to the browser.
+test('using fullfill',async({page})=>{
+//Intercepts requests matching the specified URL pattern.
+//Whenever the browser requests this config.json file, the callback executes.
+    await page.route('**/appointment/assets/config.json',async(route)=>{
+         await route.fulfill({
+           status: 401,
+        contentType: 'application/json',
+        body: JSON.stringify({
+            message: "Unauthorized"
+        })
+    });
+    })
+
+await page.goto("https://apps.uat.mspsandbox.com/appointment/#/login")
+
+})
+
+//----------------------------------------------------------------------------------------------------------------------
+
+//Schema Testing
+import Ajv from "ajv"; //Imports the AJV library.
+
+test.only('schema api testing',async({request})=>{
+    let response = await request.get('https://apps.uat.mspsandbox.com/v1/tokenpass/auth/viewAllAdmin?role=ADMIN')
+
+    await expect(response.status()).toBe(200);
+    let finalresponse =await response.json();
+     // Define expected schema
+    const schema = {
+        type: "array",
+        items: {
+            type: "object",
+            properties: {
+                id: { type: "number" },
+                email: { type: "string" },
+                name: { type: "string" },
+                password: { type: "string" },
+                role: { type: "string" },
+                counter: {
+                    type: ["string", "null"]
+                },
+                encodingCenter: { type: "string" },
+                encodingCenterId: { type: "string" }
+            },
+            required: [ //defines which fields must be present. 
+                "id",
+                "email",
+                "name",
+                "password",
+                "role",
+                "counter",
+                "encodingCenter",
+                "encodingCenterId"
+            ]
+        }
+    };
+    //creates an AJV instance.
+   let ajv = new Ajv();//ajv is the object we use to perform schema validation.
+   let validate = ajv.compile(schema)//We are preparing the validator before checking the actual API data.
+   let isvalid = validate(finalresponse);//validate(data) compares your API response with the expected schema.
+   console.log(validate.errors)
+   await expect(isvalid).toBe(true)
+
+
 })

@@ -1,6 +1,13 @@
-let value = "autom!@##$asdfas!@#$"
+let name = "arunjayapriyasanjay";
 
-let char = value.replace(/[^a-zA-Z0-9]/gi,'')
-let num = value.replace(/[a-zA-Z0-9]/gi,'')
+let duplicate = new Set();
 
-console.log(char+num)
+for(let i =0; i<name.length; i++){
+    for(let j=i+1; j<name.length; j++){
+        if(name.charAt(i)===name.charAt(j)){
+            duplicate.add(name.charAt(i))
+        }
+    }
+}
+
+duplicate.forEach(char=>console.log(char))

@@ -1,13 +1,4 @@
-let name = "arunjayapriyasanjay";
+let vlaue = false;
 
-let duplicate = new Set();
-
-for(let i =0; i<name.length; i++){
-    for(let j=i+1; j<name.length; j++){
-        if(name.charAt(i)===name.charAt(j)){
-            duplicate.add(name.charAt(i))
-        }
-    }
-}
-
-duplicate.forEach(char=>console.log(char))
+console.log(vlaue??54)
+console.log(vlaue||87)

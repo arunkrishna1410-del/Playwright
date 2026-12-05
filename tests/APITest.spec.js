@@ -173,7 +173,7 @@ await page.goto("https://apps.uat.mspsandbox.com/appointment/#/login")
 //Schema Testing
 import Ajv from "ajv"; //Imports the AJV library.
 
-test.only('schema api testing',async({request})=>{
+test('schema api testing',async({request})=>{
     let response = await request.get('https://apps.uat.mspsandbox.com/v1/tokenpass/auth/viewAllAdmin?role=ADMIN')
 
     await expect(response.status()).toBe(200);
@@ -213,6 +213,84 @@ test.only('schema api testing',async({request})=>{
    let isvalid = validate(finalresponse);//validate(data) compares your API response with the expected schema.
    console.log(validate.errors)
    await expect(isvalid).toBe(true)
+})
 
+//--------------------------------------------------------------------------------------------------------------
+//basic authentication 
+test('authentication', async({request})=>{
+                                //Pass username and password    //Convert credentials into Base64
+    const basic = Buffer.from('document@gmail2.com:Admin@123').toString('base64')
 
+    let response = await request.post('https://apps.uat.mspsandbox.com/v1/tokenpass/auth/login',{
+        //Playwright sends the request with the Authorization header.
+        headers:{
+            //The server checks whether the credentials are valid.
+            Authorization: `Basic ${basic}`
+        }
+    })
+    await expect.soft(response.status()).toBe(200)
+})
+
+//-------------------------------------------------------------------------------------------------------------
+//BEARER TOKEN
+
+test('using bearer token', async ({ request }) => {
+      // Step 1: Login API
+    let loginresponse = await request.post(
+        "https://apps.uat.mspsandbox.com/v1/tokenpass/auth/login",
+        {
+            data: {
+                email: "document@gmail.com",
+                password: "Admin@123"
+            }
+        });                                
+        // Step 2: Extract token            
+        let responsebody = await loginresponse.json();
+        console.log(responsebody)
+        let accessToken = responsebody.accessToken;
+        console.log(accessToken)
+
+    // Step 3: Pass token to protected API
+    const response = await request.get('https://example.com/api/users',
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+    // Step 4: Validate response
+    expect(response.status()).toBe(200);
+    const data = await response.json();
+    console.log(data);
+});
+
+//-------------------------------------------------------------------------------------------------------------------------
+// API key authentication
+test('api authentication token',async({request})=>{
+    let response = await request.get('https://api.thecatapi.com/v1/images/search',{
+        headers:{//Sends the API key through the request header.
+            'x-api-key': 'live_vZUBpk29SlNQgo1UEG3iKN2pJ2IPYsGSgNZYHQVlYvxRSEocJJTCqA80HoPy5OMK'
+        }
+    })
+    await expect(response.status()).toBe(200);
+    let data = await response.json()
+    console.log(data)
+    
+})
+
+//--------------------------------------------------------------------------------------------------------------------------
+
+test.only('Request chaining',async({request})=>{
+   let response = await request.post('https://apps.uat.mspsandbox.com/v1/tokenpass/auth/login',{
+        data:{
+            email: "superadmin@gmail.com",
+            password:"Admin@123"
+        }
+    })
+    let responsebody = await response.json()
+    await expect(response.status()).toBe(200);
+    let token = responsebody.token;
+    console.log(responsebody)
+    console.log(token)
+    
 })

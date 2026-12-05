@@ -1,0 +1,12 @@
+{
+  success: true,
+  message: 'Login successful',
+  role: 'SUPERADMIN',
+  counter: 'superadmin',
+  name: 'superadmin',
+  locationName: '',
+  locationId: '10001',
+  counterId: null,
+  disabledToken: true
+}
+10001

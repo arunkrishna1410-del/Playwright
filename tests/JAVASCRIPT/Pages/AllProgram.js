@@ -2,7 +2,7 @@
 let value = [87,0,57,87,58,99,2444,0,95,65,0,100,875]
 
 const output = [...value.filter(num=>num!==0),...value.filter(num=>num==0)]
-console.log(output) //[87,   57, 87, 58,99, 2444, 95, 65,100,  875,  0,  0,0]*/
+console.log(output)*/ //[87,   57, 87, 58,99, 2444, 95, 65,100,  875,  0,  0,0]
 
 //--------------------------------------------------------------------------------------
 /** //need to find the duplicate character and print it

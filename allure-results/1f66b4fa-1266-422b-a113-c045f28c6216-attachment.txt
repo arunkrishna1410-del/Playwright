@@ -1,0 +1,12 @@
+{
+  success: true,
+  message: 'Login successful',
+  role: 'OPERATOR1',
+  counter: 'Daisy Kamoto',
+  name: 'Daisy Kamoto',
+  locationName: 'Blantyre',
+  locationId: '10001',
+  counterId: 'A014',
+  disabledToken: true
+}
+undefined

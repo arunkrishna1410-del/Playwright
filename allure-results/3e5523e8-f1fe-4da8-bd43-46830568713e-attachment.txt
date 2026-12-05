@@ -1,0 +1,92 @@
+[
+ {
+  "id": 2,
+  "email": "lopodap958@neowd.com",
+  "name": "Arun",
+  "password": "$2a$10$on.hfVGUkgHYA5EMP6g2JOAW/z8vgTLVOazpPGVRLPe.CgZwRxu2W",
+  "role": "ADMIN",
+  "counter": "NAN",
+  "encodingCenter": "Lilongwe",
+  "encodingCenterId": "10002"
+ },
+ {
+  "id": 5,
+  "email": "embasy12@gmail.com",
+  "name": "EmbasyOne",
+  "password": "$2a$10$gZwMW8yobpqYlQjfPxU/n.yeHgyhAyah1CQqDsbD2pP5VknOcrbz2",
+  "role": "ADMIN",
+  "counter": "NAN",
+  "encodingCenter": "Addis Ababa, Ethiopia",
+  "encodingCenterId": "20001"
+ },
+ {
+  "id": 7,
+  "email": "embassybio@gmail.com",
+  "name": "embassy",
+  "password": "$2a$10$TCBFAXklSfg2zsQIXGvSDelkJ9J360SnPUy1mzrPZ3/MEvbaYHohu",
+  "role": "ADMIN",
+  "counter": "NAN",
+  "encodingCenter": "Addis Ababa, Ethiopia",
+  "encodingCenterId": "20001"
+ },
+ {
+  "id": 15,
+  "email": "rfghszdf@gmail.com",
+  "name": "dsfgza",
+  "password": "$2a$10$PwiJglH9G2lDvjTbuMpXDesEIM.IYUDxO4nAkTbQvuQFWOUeqDSmC",
+  "role": "ADMIN",
+  "counter": null,
+  "encodingCenter": "10007 - Nkhotakota",
+  "encodingCenterId": "10007"
+ },
+ {
+  "id": 17,
+  "email": "adminb@gmail.com",
+  "name": "adminb",
+  "password": "$2a$10$gOF87uaxptgpJH/dI7gFIuUpLEo0BC1aMLtMRZRi3PC.FQejRwU9K",
+  "role": "ADMIN",
+  "counter": null,
+  "encodingCenter": "10001 - Blantyre",
+  "encodingCenterId": "10001"
+ },
+ {
+  "id": 12,
+  "email": "embassy@gmail.com",
+  "name": "Document",
+  "password": "$2a$10$CEVtg2.Ub/Pqtt7Lc.BAV.enwBk9s0w4zxCLJO6mmM1D0fnvVni7C",
+  "role": "ADMIN",
+  "counter": "A211",
+  "encodingCenter": "Embassy offline",
+  "encodingCenterId": "30000"
+ },
+ {
+  "id": 21,
+  "email": "arunkrishna1410@gmail.com",
+  "name": "Arun ",
+  "password": "$2a$10$dJaBOSpLtz9fNRPDSoKEbeG5YNkS8aeOpsVZTwWUePioYalEsaMXy",
+  "role": "ADMIN",
+  "counter": null,
+  "encodingCenter": "20010 - Dubai, UAE",
+  "encodingCenterId": "20010"
+ },
+ {
+  "id": 22,
+  "email": "arunkrishna1410@gmaill.com",
+  "name": "Arun ",
+  "password": "$2a$10$6cWEZDa.3OYuceW8jtPHoerYu.1LdG1uQFXj/N2WSmnOi6BRPmj0e",
+  "role": "ADMIN",
+  "counter": null,
+  "encodingCenter": "20010 - Dubai, UAE",
+  "encodingCenterId": "20010"
+ },
+ {
+  "id": 23,
+  "email": "arunkrishna1410@gmailll.com",
+  "name": "Arun ",
+  "password": "$2a$10$AhMvoB.t/Jg6OYwXcbBnpe2eP37iPOAkVT9/yy5WdV1XP.27OBd32",
+  "role": "ADMIN",
+  "counter": null,
+  "encodingCenter": "20010 - Dubai, UAE",
+  "encodingCenterId": "20010"
+ }
+]

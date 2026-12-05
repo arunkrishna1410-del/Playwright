@@ -1,0 +1,16 @@
+Status: 401
+Response headers: {
+  vary: 'Origin, Access-Control-Request-Method, Access-Control-Request-Headers',
+  'x-content-type-options': 'nosniff',
+  'x-xss-protection': '0',
+  'cache-control': 'no-cache, no-store, max-age=0, must-revalidate',
+  pragma: 'no-cache',
+  expires: '0',
+  'strict-transport-security': 'max-age=31536000 ; includeSubDomains',
+  'x-frame-options': 'DENY',
+  'content-type': 'application/json',
+  'transfer-encoding': 'chunked',
+  date: 'Thu, 03 Dec 2026 11:35:25 GMT',
+  'set-cookie': '3ed455da3011ebdb9ccdf82b458774ce=05d38b7d9cd0d8a8c41a1976e6dbd8b6; path=/; HttpOnly; Secure; SameSite=None'
+}
+Response body: {"success":false,"message":"Invalid email or password","role":null,"counter":null,"name":null,"locationName":null,"locationId":null,"counterId":null,"disabledToken":true}

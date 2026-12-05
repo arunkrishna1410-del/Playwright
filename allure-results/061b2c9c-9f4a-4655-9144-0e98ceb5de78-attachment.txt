@@ -1,9 +1,0 @@
-[
-  {
-    instancePath: '/0',
-    schemaPath: '#/items/required',
-    keyword: 'required',
-    params: { missingProperty: 'passwordd' },
-    message: "must have required property 'passwordd'"
-  }
-]

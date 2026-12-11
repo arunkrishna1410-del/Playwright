@@ -1,4 +1,4 @@
-let vlaue = false;
+let input = "arunjayapriyasanjay"
 
-console.log(vlaue??54)
-console.log(vlaue||87)
+let out = input.reverse().join("")
+console.log(out)

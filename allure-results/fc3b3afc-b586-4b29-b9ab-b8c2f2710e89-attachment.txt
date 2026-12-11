@@ -1,1 +1,0 @@
-{"timestamp":"2026-12-04T11:08:42.584+00:00","status":405,"error":"Method Not Allowed","path":"/v1/tokenpass/auth/create"}

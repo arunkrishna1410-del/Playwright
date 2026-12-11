@@ -279,18 +279,3 @@ test('api authentication token',async({request})=>{
 })
 
 //--------------------------------------------------------------------------------------------------------------------------
-
-test.only('Request chaining',async({request})=>{
-   let response = await request.post('https://apps.uat.mspsandbox.com/v1/tokenpass/auth/login',{
-        data:{
-            email: "superadmin@gmail.com",
-            password:"Admin@123"
-        }
-    })
-    let responsebody = await response.json()
-    await expect(response.status()).toBe(200);
-    let token = responsebody.token;
-    console.log(responsebody)
-    console.log(token)
-    
-})

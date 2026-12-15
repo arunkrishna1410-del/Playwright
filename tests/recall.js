@@ -1,4 +1,6 @@
-let input = "arunjayapriyasanjay"
+let input = "autom!@##$asdfas!@#$"
 
-let out = input.reverse().join("")
-console.log(out)
+let first = input.replace(/[^a-zA-Z0-9]/gi,'')
+let second= input.replace(/[a-zA-Z0-9]/gi,'')
+
+console.log(first+second)

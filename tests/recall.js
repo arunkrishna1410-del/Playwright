@@ -1,6 +1,13 @@
-let input = "autom!@##$asdfas!@#$"
+//Replace all vowels in a string with *.
+let value = "TomorrOw";
 
-let first = input.replace(/[^a-zA-Z0-9]/gi,'')
-let second= input.replace(/[a-zA-Z0-9]/gi,'')
+let result = "";
 
-console.log(first+second)
+for(let i=0; i<value.length; i++){
+    if('aeiouAEIOU'.includes(value[i])){
+        result = result+"*"
+    }else{
+        result=result+value[i]
+    }
+}
+console.log(result)

@@ -7,4 +7,4 @@ dotenv.config({
     path: `.env.${env}` //Loads the selected environment file. //ENV=qa → loads .env.qa
 })
 
-export const BASE_URL = process.env.BASE_URL; //Gets the URL from the selected file and makes it available to other files.
+export const BASE_URL = process.env.BASE_URL; //Gets the  URL from the selected file and makes it available to other files.

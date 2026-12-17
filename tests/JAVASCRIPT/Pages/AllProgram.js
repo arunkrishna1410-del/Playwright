@@ -1,23 +1,24 @@
-/** //Move all the zeros to the last
-let value = [87,0,57,87,58,99,2444,0,95,65,0,100,875]
+// /** //Move all the zeros to the last
+// let value = [87,0,57,87,58,99,2444,0,95,65,0,100,875]
 
-const output = [...value.filter(num=>num!==0),...value.filter(num=>num==0)]
-console.log(output)*/ //[87,   57, 87, 58,99, 2444, 95, 65,100,  875,  0,  0,0]
+// const output = [...value.filter(num=>num!==0),...value.filter(num=>num==0)]
+// console.log(output)*/ //[87,   57, 87, 58,99, 2444, 95, 65,100,  875,  0,  0,0]
 
 //--------------------------------------------------------------------------------------
 /** //need to find the duplicate character and print it
-let name = "arunjayapriyasanjay";
-let duplicate = new Set(); // we are using new Set() opject here to deduct the duplication
-//once the iteration is finished now duplicate = { 'a', 'r', 'n', 'j', 'y' }
-for (let i = 0;i<name.length; i++){
-    for(let j=i+1;j<name.length; j++){
-        if(name.charAt(i)===name.charAt(j)){
-           duplicate.add(name.charAt(i));//we will get all the repeaded values in a,a,a,a,r,n,j,a,a,alike this but
-           //duplicate.add will delete the duplicate and give it in like { 'a', 'r', 'n', 'j', 'y' }
-        }
-    }
-}
-duplicate.forEach(output=>console.log(output)) // here we using forEach to print all the value a,r,n,j,y*/
+// let name = "arunjayapriyasanjay";
+// let duplicate = new Set(); // we are using new Set() opject here to deduct the duplication
+// //once the iteration is finished now duplicate = { 'a', 'r', 'n', 'j', 'y' }
+// for (let i = 0;i<name.length; i++){
+//     for(let j=i+1;j<name.length; j++){
+//         if(name.charAt(i)===name.charAt(j)){
+//            duplicate.add(name.charAt(i));//we will get all the repeaded values in a,a,a,a,r,n,j,a,a,alike this but
+//            //duplicate.add will delete the duplicate and give it in like { 'a', 'r', 'n', 'j', 'y' }
+//         }
+//     }
+// }
+// duplicate.forEach(output=>console.log(output)) // here we using forEach to print all the value a,r,n,j,y 
+
 
 //------------------------------------------------------------------------------------------
 /** //reverse the given string
@@ -26,6 +27,12 @@ let output = [...name].reverse().join("");//by default it will remove all the sp
 //without join we will get like this ['y', 'a', 'j', 'n', 'a','s', 'a', 'y', 'i', 'r','p', 'a', 'y', 'a', 'j','n', 'u', 'r', 'a']
 console.log(output); //yajnasayirpayajnura*/
 
+// let name = "arunjayapriyasanjay";
+// let reverse = "";
+// for(let a of name){
+//     reverse = a+reverse
+// }
+// console.log(reverse)
 //--------------------------------------------------------------------------------------------
 /** //Plaindrome true or not
 let name = "arunjayapriyasanjay";
@@ -235,3 +242,16 @@ let char = value.replace(/[a-zA-z0-9]/gi,'')
 console.log(alpha+char)
 */
 //--------------------------------------------------------------------------------------------------------
+
+//You need to find all pairs of numbers whose sum is 10.
+
+let input = [7, 8, 5, 2, 4, 9, 1, 6, 2];
+let target = 10;
+
+for(let i=0; i<=input.length; i++){
+    for(let j=i+1; j<=input.length; j++){
+        if(input[i]+input[j]===target){
+            console.log(input[i], input[j])
+        }
+    }
+}

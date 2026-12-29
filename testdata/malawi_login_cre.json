@@ -1,0 +1,51 @@
+
+[
+    {
+      "testName": "Valid login with correct credentials",
+      "email": "document@gmail.com",
+      "password": "Admin@123",
+      "expectedResult": "success"
+    },
+    {
+      "testName": "Invalid login with incorrect email",
+      "email": "wrong@gmail.com",
+      "password": "Admin@123",
+      "expectedResult": "failure"
+    },
+    {
+      "testName": "Invalid login with incorrect password",
+      "email": "document@gmail.com",
+      "password": "Wrong@123",
+      "expectedResult": "failure"
+    },
+    {
+      "testName": "Invalid login with incorrect email and password",
+      "email": "wrong@gmail.com",
+      "password": "Wrong@123",
+      "expectedResult": "failure"
+    },
+    {
+      "testName": "Login with empty email",
+      "email": "",
+      "password": "Admin@123",
+      "expectedResult": "failure"
+    },
+    {
+      "testName": "Login with empty password",
+      "email": "document@gmail.com",
+      "password": "",
+      "expectedResult": "failure"
+    },
+    {
+      "testName": "Login with both fields empty",
+      "email": "",
+      "password": "",
+      "expectedResult": "failure"
+    },
+    {
+      "testName": "Login with invalid email format",
+      "email": "documentgmail.com",
+      "password": "Admin@123",
+      "expectedResult": "failure"
+    }
+  ]

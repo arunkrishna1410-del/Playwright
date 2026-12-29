@@ -1,13 +1,7 @@
-//Replace all vowels in a string with *.
-let value = "TomorrOw";
 
-let result = "";
+let input = "28-12-2026"
 
-for(let i=0; i<value.length; i++){
-    if('aeiouAEIOU'.includes(value[i])){
-        result = result+"*"
-    }else{
-        result=result+value[i]
-    }
-}
-console.log(result)
+let [date,month,year] = input.split('-')
+
+console.log(`${year}/${month}/${date}`)
+

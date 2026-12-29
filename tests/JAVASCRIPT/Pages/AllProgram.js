@@ -245,13 +245,19 @@ console.log(alpha+char)
 
 //You need to find all pairs of numbers whose sum is 10.
 
-let input = [7, 8, 5, 2, 4, 9, 1, 6, 2];
-let target = 10;
+// let input = [7, 8, 5, 2, 4, 9, 1, 6, 2];
+// let target = 10;
 
-for(let i=0; i<=input.length; i++){
-    for(let j=i+1; j<=input.length; j++){
-        if(input[i]+input[j]===target){
-            console.log(input[i], input[j])
-        }
-    }
-}
+// for(let i=0; i<=input.length; i++){
+//     for(let j=i+1; j<=input.length; j++){
+//         if(input[i]+input[j]===target){
+//             console.log(input[i], input[j])
+//         }
+//     }
+// }
+
+//-------------------------------------------------------------------------------------------------
+let input = "19-02-2022"
+
+let [month,year,date] = input.split("-")
+console.log(`${year}/${month}/${date}`)
